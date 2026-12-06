@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Forma — a clean, responsive product catalog demo with search, filters and a shopping cart.">
+  <title>Forma — Everyday Objects</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Thoughtful design for everyday living <span>✳</span> Free shipping over $75</div>
+  <header class="site-header">
+    <a class="logo" href="#/" aria-label="Forma home">forma<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#/" data-link>Shop all</a><a href="#/about" data-link>Our story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Open search">⌕</button>
+      <a class="cart-link" href="#/cart" data-link aria-label="Shopping cart">Bag <span id="cartCount">0</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <div class="search-bar" id="searchBar" hidden>
+    <label class="sr-only" for="searchInput">Search products</label>
+    <input id="searchInput" type="search" placeholder="Search products, e.g. lamp">
+    <button id="closeSearch" aria-label="Close search">×</button>
+  </div>
+
+  <main id="app" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT — 2026</p>
+        <h1>Objects that make<br><em>room for living.</em></h1>
+        <p>Considered essentials for slower mornings, calmer spaces and all the little moments in between.</p>
+        <a class="dark-button" href="#/shop">Explore the collection <span>↗</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Minimal home interior with warm natural materials">
+        <div class="hero-note">MADE TO BE<br>KEPT CLOSE.</div>
+      </div>
+      <div class="hero-index">01 / 04</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Store values">
+      <span>✳ Thoughtful materials</span><span>✳ Designed to last</span><span>✳ Less, but better</span>
+    </section>
+
+    <section class="shop-section" id="collection">
+      <div class="section-top">
+        <div><p class="eyebrow">A FEW GOOD THINGS</p><h2>Shop the collection</h2></div>
+        <a class="text-link" href="#/shop">View all products ↗</a>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="categoryFilters" aria-label="Filter by category">
+          <button class="filter-chip active" data-category="All">All</button>
+          <button class="filter-chip" data-category="Home">Home</button>
+          <button class="filter-chip" data-category="Lighting">Lighting</button>
+          <button class="filter-chip" data-category="Accessories">Accessories</button>
+        </div>
+        <label class="sort-label">Sort by
+          <select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story-banner">
+      <div><p class="eyebrow">A MORE CONSIDERED HOME</p><h2>Good design is<br><em>felt, not shouted.</em></h2></div>
+      <p>We believe the things we live with should earn their place. Forma brings together useful, beautiful pieces made for real life.</p>
+      <a class="text-link" href="#/about">A little about us ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="logo" href="#/">forma<span>.</span></a>
+    <p>Everyday objects, thoughtfully chosen.</p>
+    <div><a href="#/shop">Shop</a><a href="#/about">About</a><a href="#/cart">Your bag</a></div>
+    <small>© <span id="year"></span> Forma Studio. Demo storefront for learning purposes.</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
